@@ -1,19 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-rutschen.py — „Wer kommt am schnellsten unten an?"
-===================================================
-
-Simuliert die vier Rutschen aus dem Bilderrätsel und animiert das Rennen.
-
-  1  Gerade Rutsche (schiefe Ebene)
-  2  Rollenrutsche, Profil = Zykloide (Brachistochrone), gleiche Endpunkte wie 1
-  3  Rutsche mit Mulde und Buckel ("Sprungschanze")
-  4  Spiralrutsche (Helix)
-
-Alle starten auf derselben Höhe H und enden auf z = 0 (im Bild sind die
-Höhen leicht verschieden – hier fair normiert).
-
 Physik
 ------
 Die Person ist ein Massenpunkt auf einer Raumkurve r(s)
