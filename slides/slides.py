@@ -1,104 +1,65 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
 """
-Physik
-------
-Die Person ist ein Massenpunkt auf einer Raumkurve r(s)
-(s = Bogenlänge, T = dr/ds Einheitstangente, κ⃗ = dT/ds Krümmungsvektor).
-
-Aus  m a⃗ = N⃗ + m g⃗  mit  a⃗ = s̈ T + ṡ² κ⃗  folgt
-
-    Bahngleichung:     s̈ = g⃗·T − sgn(ṡ)·μ|N⃗|/m − (k_L + k_R)·ṡ²
-    Zwangskraft/Masse: N⃗/m = ṡ² κ⃗ − (g⃗ − (g⃗·T) T)
-
-* Coulomb-Reibung  F_R = μ|N⃗|.  In der Spirale wächst |N⃗| mit ṡ²/R
-  → die Reibung wächst quadratisch mit v → Grenzgeschwindigkeit.
-* Luftwiderstand   k_L = ½ ρ c_w A / m
-* Rollen (Rutsche 2): Jede ruhende Rolle (dünnwandiges Rohr, I = m_r r²)
-  wird durch Gleitreibung auf ω = v/r beschleunigt. Dabei bekommt sie
-  ½Iω² und es wird nochmals genau so viel in Wärme umgesetzt (das klassische
-  „Förderband"-Resultat). Pro Rolle ΔE = Iω² = m_r v², bei Rollenabstand d:
-        F_Rollen = m_r v² / d     →     k_R = m_r / (m d)
-  Statt μ wirkt nur die kleine Lagerreibung μ_Lager.
-* Abheben (Rutschen 1–3, ebene Kurven): Wird N⃗·n̂ < 0 (n̂ = Flächennormale
-  nach oben), müsste die Rutsche ziehen → die Person fliegt ballistisch,
-  bis sie die Bahn wieder trifft. Beim Aufsetzen geht die Normalkomponente
-  der Geschwindigkeit verloren (vollständig inelastischer Stoss).
-
-Integration: symplektisches Euler-Verfahren, Δt = 1e-4 s.
-
-Szenarien
----------
-* ideal:  μ = 0, keine Luft, keine Rollenverluste → Brachistochrone (2) gewinnt
-* real:   μ = 0.2 (Jeans auf Edelstahl), Luft, Alu-Rollen → anderes Ergebnis
-
-Aufruf
-------
-    python3 rutschen.py                        # rutschen.gif + rutschen_vergleich.png
-    python3 rutschen.py --anzeigen             # interaktives Fenster statt Dateien
-    python3 rutschen.py --mu 0.3 --zeitlupe 2  # halbe Geschwindigkeit
-    python3 rutschen.py --keine-rollen         # Rutsche 2 als normale Gleitbahn
-    python3 rutschen.py --nur-tabelle          # nur rechnen, Tabelle ausgeben
-
-Benötigt: numpy, matplotlib, pillow (für GIF).
+Solves the problem state in the README.md of this repository.
+Depending on the type of slide, who arrives on the bottom fastest.
 """
-
 import argparse
 import math
 from dataclasses import dataclass
 
 import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
 
-G = 9.81          # Erdbeschleunigung [m/s²]
-H = 6.0           # Starthöhe [m]
-L12 = 3.5         # horizontale Länge von Rutsche 1 und 2 [m]
-R_SPIRALE = 0.9   # Radius der Spirale [m]
-WINDUNGEN = 2.25  # Windungen der Spirale
+G = 9.81          # gravitational acceleration [m/s²]
+H = 6.0           # starting height [m]
+L12 = 3.5         # horizontal length of slides 1 and 2 [m]
+R_SPIRAL = 0.9    # radius of the spiral [m]
+N_TURNS = 2.25    # number of turns of the spiral
 
-# Rutsche 3: Neigungswinkel θ(s) in Grad an Stützstellen s [m]
-# (positiv = abwärts). Steiler Start, Mulde, Gegenanstieg, Kuppe, gerade Strecke.
-KNOTEN_3 = [(0.0, 55), (0.6, 55), (1.2, -20), (1.4, -20), (2.0, 62)]
+# Slide 3: inclination angle θ(s) in degrees at support points s [m]
+# (positive = downward). Steep start, dip, rise, hump, straight section.
+# NB: We had to adapt a little since if the hump is too steep, the runner
+# might be thrown into the air...
+SUPPORT_POINTS_SLIDE_3 = [(0.0, 55), (0.6, 55), (1.2, -20), (1.4, -20), (2.0, 62)]
 
 
-# --------------------------------------------------------------------------
-# Parameter
-# --------------------------------------------------------------------------
+# Parameters
 @dataclass
 class Param:
     name: str
-    mu: float = 0.2          # Gleitreibung
-    mu_lager: float = 0.02   # Lagerreibung der Rollen
-    k_luft: float = 0.0      # ½ ρ c_w A / m   [1/m]
-    k_rollen: float = 0.0    # m_r / (m d)     [1/m]
-    rollen: bool = True      # Rutsche 2 als Rollenbahn?
+    mu: float = 0.2              # sliding friction
+    mu_bearing: float = 0.02     # bearing friction of the rollers
+    k_air: float = 0.0           # air resistance ½ ρ c_w A / m   [1/m]
+    k_rollers: float = 0.0       # m_r / (m d)     [1/m]
+    has_rollers: bool = True    # slide 2 as a roller track?
 
 
-# --------------------------------------------------------------------------
-# Geometrie
-# --------------------------------------------------------------------------
-def glaetten(a, w):
-    """Gleitender Mittelwert über w Punkte (spaltenweise), Ränder konstant fortgesetzt."""
+# Geometry
+def smooth(a, w):
+    """Moving average over w points (column by column), edges extended with their end values."""
     pad = w // 2
     ap = np.pad(a, ((pad, pad), (0, 0)), mode="edge")
     ker = np.ones(w) / w
     return np.column_stack([np.convolve(ap[:, k], ker, mode="valid") for k in range(a.shape[1])])
 
 
-def theta_glatt(s, knoten):
-    """θ(s) [rad] aus Knoten (s_i, θ_i [°]), dazwischen Kosinus-Übergang (θ stetig diff'bar
-    → Krümmung stetig, keine Knicke)."""
-    ks = np.array([k[0] for k in knoten])
-    kt = np.radians([k[1] for k in knoten])
-    th = np.full_like(s, kt[-1])
-    th[s <= ks[0]] = kt[0]
-    for i in range(len(ks) - 1):
-        m = (s >= ks[i]) & (s < ks[i + 1])
-        u = (s[m] - ks[i]) / (ks[i + 1] - ks[i])
-        th[m] = kt[i] + (kt[i + 1] - kt[i]) * (0.5 - 0.5 * np.cos(np.pi * u))
+def theta_sooth(s, nodes):
+    """θ(s) [rad] from nodes (s_i, θ_i [°]), with cosine transitions between them (θ is
+    continuously differentiable → curvature is continuous, no kinks)."""
+    ns = np.array([k[0] for k in nodes])
+    nt = np.radians([k[1] for k in nodes])
+    th = np.full_like(s, nt[-1])
+    th[s <= ns[0]] = nt[0]
+    for i in range(len(ns) - 1):
+        m = (s >= ns[i]) & (s < ns[i + 1])
+        u = (s[m] - ns[i]) / (ns[i + 1] - ns[i])
+        th[m] = nt[i] + (nt[i + 1] - nt[i]) * (0.5 - 0.5 * np.cos(np.pi * u))
     return th
 
 
-def bisektion(f, a, b, tol=1e-12):
+def bisection(f, a, b, tol=1e-12):
     fa = f(a)
     for _ in range(200):
         m = 0.5 * (a + b)
@@ -112,13 +73,13 @@ def bisektion(f, a, b, tol=1e-12):
     return 0.5 * (a + b)
 
 
-class Bahn:
-    """Raumkurve, nach Bogenlänge gleichmässig abgetastet, mit Tangente T und Krümmung κ⃗."""
-    DS = 0.002  # Abtastung [m]
+class Curve:
+    """Space curve, sampled uniformly by arc length, with tangent T and curvature κ."""
+    DS = 0.002  # sampling step [m]
 
-    def __init__(self, nr, name, punkte, farbe, eben=True, rollen=False):
-        self.nr, self.name, self.farbe = nr, name, farbe
-        self.eben, self.rollen = eben, rollen
+    def __init__(self, nr, name, punkte, colour, flat=True, rollers=False):
+        self.nr, self.name, self.colour = nr, name, colour
+        self.flat, self.rollers = flat, rollers
         d = np.linalg.norm(np.diff(punkte, axis=0), axis=1)
         s0 = np.concatenate([[0.0], np.cumsum(d)])
         self.L = s0[-1]
@@ -129,10 +90,10 @@ class Bahn:
         T = np.gradient(self.r, self.ds, axis=0)
         T /= np.linalg.norm(T, axis=1)[:, None]
         self.T = T
-        self.K = glaetten(np.gradient(T, self.ds, axis=0), 15)
-        self.rx = self.r[:, 0]  # für ebene Bahnen monoton → z(x), s(x)
+        self.K = smooth(np.gradient(T, self.ds, axis=0), 15)
+        self.rx = self.r[:, 0]  # for planar tracks, monotonic → z(x), s(x)
 
-    def lokal(self, s):
+    def local(self, s):
         u = s / self.ds
         if u <= 0:
             i, f = 0, 0.0
@@ -147,50 +108,48 @@ class Bahn:
         return r, T, K
 
 
-def baue_rutschen():
+def build_slides():
     N = 200_001
     z0 = np.zeros(N)
 
-    # 1 – schiefe Ebene
+    # 1 – inclined plane
     x = np.linspace(0, L12, N)
     p1 = np.column_stack([x, z0, H - H * x / L12])
 
-    # 2 – Zykloide durch (0,H) und (L12,0):  x = R(φ − sin φ),  z = H − R(1 − cos φ)
-    phi_e = bisektion(lambda p: (p - math.sin(p)) / (1 - math.cos(p)) - L12 / H, 1e-6, 2 * math.pi - 1e-6)
+    # 2 – cycloid through (0,H) and (L12,0):  x = R(φ − sin φ),  z = H − R(1 − cos φ)
+    phi_e = bisection(lambda p: (p - math.sin(p)) / (1 - math.cos(p)) - L12 / H, 1e-6, 2 * math.pi - 1e-6)
     R = H / (1 - math.cos(phi_e))
     ph = np.linspace(0, phi_e, N)
     p2 = np.column_stack([R * (ph - np.sin(ph)), z0, H - R * (1 - np.cos(ph))])
 
-    # 3 – über den Neigungswinkel θ(s) definiert, bis z = 0
+    # 3 – defined by the inclination angle θ(s), down to z = 0
     s = np.linspace(0, 25, 500_001)
     dss = s[1] - s[0]
-    th = theta_glatt(s, KNOTEN_3)
+    th = theta_sooth(s, SUPPORT_POINTS_SLIDE_3)
     x3 = np.concatenate([[0], np.cumsum(np.cos(th[:-1])) * dss])
     z3 = H - np.concatenate([[0], np.cumsum(np.sin(th[:-1])) * dss])
     ende = int(np.argmax(z3 <= 0)) + 1
     p3 = np.column_stack([x3[:ende], np.zeros(ende), z3[:ende]])
     p3[-1, 2] = 0.0
 
-    # 4 – Helix
-    phi = np.linspace(0, 2 * math.pi * WINDUNGEN, N)
-    p4 = np.column_stack([R_SPIRALE * np.sin(phi), -R_SPIRALE * np.cos(phi), H * (1 - phi / phi[-1])])
+    # 4 – helix
+    phi = np.linspace(0, 2 * math.pi * N_TURNS, N)
+    p4 = np.column_stack([R_SPIRAL * np.sin(phi), -R_SPIRAL * np.cos(phi), H * (1 - phi / phi[-1])])
 
     return [
-        Bahn(1, "Gerade", p1, "#e0a800"),
-        Bahn(2, "Rollen-Zykloide", p2, "#2e8b3a", rollen=True),
-        Bahn(3, "Mulde + Buckel", p3, "#1f5fbf"),
-        Bahn(4, "Spirale", p4, "#c62828", eben=False),
+        Curve(1, "Straight", p1, "#e0a800"),
+        Curve(2, "Roller cycloid", p2, "#2e8b3a", rollers=True),
+        Curve(3, "Dip + hump", p3, "#1f5fbf"),
+        Curve(4, "Spiral", p4, "#c62828", flat=False),
     ]
 
 
-# --------------------------------------------------------------------------
 # Simulation
-# --------------------------------------------------------------------------
-def simuliere(bahn, p, dt=1e-4, v0=0.3, t_max=20.0, speicher_dt=1 / 240):
+def simuliere(slide: Curve, p: Param, dt=1e-4, v0=0.3, t_max=20.0, mem_dt=1 / 240):
     gvec = np.array([0.0, 0.0, -G])
-    rollenbahn = bahn.rollen and p.rollen
-    mu = p.mu_lager if rollenbahn else p.mu
-    k_r = p.k_rollen if rollenbahn else 0.0
+    roller_cycloid = slide.rollers and p.rollers
+    mu = p.mu_bearing if roller_cycloid else p.mu
+    k_r = p.k_rollers if roller_cycloid else 0.0
 
     t, s, v = 0.0, 0.0, v0
     flug = False
@@ -203,10 +162,10 @@ def simuliere(bahn, p, dt=1e-4, v0=0.3, t_max=20.0, speicher_dt=1 / 240):
 
     while t < t_max:
         if not flug:
-            r, T, K = bahn.lokal(s)
+            r, T, K = slide.lokal(s)
             gt = -G * T[2]                       # g⃗·T
             F = v * v * K - (gvec - gt * T)      # N⃗/m
-            if bahn.eben:
+            if slide.eben:
                 n_up = np.array([-T[2], 0.0, T[0]])
                 Fn = float(F @ n_up)
                 if Fn < 0 and v > 0.05:          # Rutsche müsste ziehen → Abheben
@@ -231,7 +190,7 @@ def simuliere(bahn, p, dt=1e-4, v0=0.3, t_max=20.0, speicher_dt=1 / 240):
             s += v * dt
             steck = steck + dt if v == 0.0 else 0.0
             pos, tempo = r, abs(v)
-            if s >= bahn.L:
+            if s >= slide.L:
                 ankunft = t + dt
             elif s < 0:
                 status = "rutscht zurück"
@@ -244,14 +203,14 @@ def simuliere(bahn, p, dt=1e-4, v0=0.3, t_max=20.0, speicher_dt=1 / 240):
             x += vx * dt
             z += vz * dt
             pos, tempo = np.array([x, 0.0, z]), sp
-            if x >= bahn.rx[-1]:
+            if x >= slide.rx[-1]:
                 if z <= 0:
                     ankunft = t + dt
             else:
-                zc = np.interp(x, bahn.rx, bahn.r[:, 2])
+                zc = np.interp(x, slide.rx, slide.r[:, 2])
                 if z <= zc:                       # Aufsetzen
-                    s = float(np.interp(x, bahn.rx, bahn.s))
-                    _, T, _ = bahn.lokal(s)
+                    s = float(np.interp(x, slide.rx, slide.s))
+                    _, T, _ = slide.lokal(s)
                     v = vx * T[0] + vz * T[2]
                     vn = abs(-vx * T[2] + vz * T[0])
                     landungen.append((x, zc, vn))
@@ -259,9 +218,9 @@ def simuliere(bahn, p, dt=1e-4, v0=0.3, t_max=20.0, speicher_dt=1 / 240):
         t += dt
         if t >= naechste or ankunft is not None or status != "unten":
             rec_t.append(t)
-            rec_p.append(bahn.r[-1] if ankunft is not None and not flug else pos)
+            rec_p.append(slide.r[-1] if ankunft is not None and not flug else pos)
             rec_v.append(tempo)
-            naechste += speicher_dt
+            naechste += mem_dt
         if ankunft is not None or status != "unten":
             break
     else:
@@ -271,7 +230,7 @@ def simuliere(bahn, p, dt=1e-4, v0=0.3, t_max=20.0, speicher_dt=1 / 240):
         status = "Zeitlimit"
     return dict(t=np.array(rec_t), p=np.array(rec_p), v=np.array(rec_v),
                 ankunft=ankunft, status=status if ankunft is None else "unten",
-                abheben=abheben, landungen=landungen, bahn=bahn)
+                abheben=abheben, landungen=landungen, bahn=slide)
 
 
 def rangliste(res):
@@ -489,14 +448,14 @@ def main():
     ap.add_argument("--nur-tabelle", action="store_true")
     a = ap.parse_args()
 
-    p_ideal = Param("ideal", mu=0.0, mu_lager=0.0, k_luft=0.0, k_rollen=0.0, rollen=not a.keine_rollen)
-    p_real = Param("real", mu=a.mu, mu_lager=a.mu_lager,
-                   k_luft=0.5 * 1.2 * a.cwA / a.masse,
-                   k_rollen=a.rollen_masse / (a.masse * a.rollen_abstand),
-                   rollen=not a.keine_rollen)
+    p_ideal = Param("ideal", mu=0.0, mu_bearing=0.0, k_air=0.0, k_rollers=0.0, has_rollers=not a.keine_rollen)
+    p_real = Param("real", mu=a.mu, mu_bearing=a.mu_lager,
+                   k_air=0.5 * 1.2 * a.cwA / a.masse,
+                   k_rollers=a.rollen_masse / (a.masse * a.rollen_abstand),
+                   has_rollers=not a.keine_rollen)
 
     print("Baue Rutschen …")
-    bahnen = baue_rutschen()
+    bahnen = build_slides()
     print("Simuliere …")
     res_i = [simuliere(b, p_ideal) for b in bahnen]
     res_r = [simuliere(b, p_real) for b in bahnen]
