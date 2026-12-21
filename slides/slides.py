@@ -45,7 +45,7 @@ def smooth(a, w):
     return np.column_stack([np.convolve(ap[:, k], ker, mode="valid") for k in range(a.shape[1])])
 
 
-def theta_sooth(s, nodes):
+def theta_smooth(s, nodes):
     """θ(s) [rad] from nodes (s_i, θ_i [°]), with cosine transitions between them (θ is
     continuously differentiable → curvature is continuous, no kinks)."""
     ns = np.array([k[0] for k in nodes])
@@ -77,16 +77,16 @@ class Curve:
     """Space curve, sampled uniformly by arc length, with tangent T and curvature κ."""
     DS = 0.002  # sampling step [m]
 
-    def __init__(self, nr, name, punkte, colour, flat=True, rollers=False):
+    def __init__(self, nr, name, points, colour, flat=True, rollers=False):
         self.nr, self.name, self.colour = nr, name, colour
         self.flat, self.rollers = flat, rollers
-        d = np.linalg.norm(np.diff(punkte, axis=0), axis=1)
+        d = np.linalg.norm(np.diff(points, axis=0), axis=1)
         s0 = np.concatenate([[0.0], np.cumsum(d)])
         self.L = s0[-1]
         self.n = int(self.L / self.DS) + 1
         self.ds = self.L / (self.n - 1)
         self.s = np.linspace(0.0, self.L, self.n)
-        self.r = np.column_stack([np.interp(self.s, s0, punkte[:, k]) for k in range(3)])
+        self.r = np.column_stack([np.interp(self.s, s0, points[:, k]) for k in range(3)])
         T = np.gradient(self.r, self.ds, axis=0)
         T /= np.linalg.norm(T, axis=1)[:, None]
         self.T = T
@@ -125,7 +125,7 @@ def build_slides():
     # 3 – defined by the inclination angle θ(s), down to z = 0
     s = np.linspace(0, 25, 500_001)
     dss = s[1] - s[0]
-    th = theta_sooth(s, SUPPORT_POINTS_SLIDE_3)
+    th = theta_smooth(s, SUPPORT_POINTS_SLIDE_3)
     x3 = np.concatenate([[0], np.cumsum(np.cos(th[:-1])) * dss])
     z3 = H - np.concatenate([[0], np.cumsum(np.sin(th[:-1])) * dss])
     ende = int(np.argmax(z3 <= 0)) + 1
@@ -430,7 +430,7 @@ def vergleichsbild(bahnen, res_i, res_r, datei, anzeigen=False):
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------
+
 def main():
     ap = argparse.ArgumentParser(description="Rutschen-Rennen: Simulation und Animation")
     ap.add_argument("--mu", type=float, default=0.2, help="Gleitreibungszahl (Standard 0.2)")
