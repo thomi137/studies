@@ -8,20 +8,20 @@
 
 Vectors are marked with an arrow, for example $\vec r$. Scalars and unit vectors have no arrow. Quantities are in SI units.
 
-**Motion along the track**
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $s$ | arc length: distance travelled along the track | m |
+| $v = \dot s = \frac{ds}{dt}$ | speed along the track (a scalar) | m/s |
+| $\ddot s = \frac{dv}{dt}$ | tangential acceleration | m/s² |
+| $\vec r(s)$ | position on the track at arc length $s$ | m |
+| $\vec T = \frac{d\vec r}{ds}$ | unit tangent: points along the track, length 1 | 1 |
+| $\vec\kappa = \frac{d\vec T}{ds}$ | curvature vector: points towards the centre of the bend | 1/m |
+| $\kappa = \lvert\vec\kappa\rvert = \frac{1}{\rho}$ | curvature; $\rho$ is the radius of curvature of the track | 1/m |
+| $\hat n$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 
-* $s$: arc length, the distance travelled along the track [m].
-* $v = \dot s = \frac{ds}{dt}$: speed along the track [m/s].
-* $\ddot s = \frac{dv}{dt}$: tangential acceleration [m/s²].
+Vectors are marked with an arrow; scalars and unit vectors are not.
 
-**Geometry of the track**
-
-* $\vec r(s)$: position on the track at arc length $s$.
-* $\vec T = \frac{d\vec r}{ds}$: unit tangent. It points along the track and has length 1. Why this is true is explained below.
-* $\vec\kappa = \frac{d\vec T}{ds}$: curvature vector. It points towards the centre of the bend. Its length $\kappa = 1/\rho$ is the curvature, where $\rho$ is the radius of curvature of the track at that point.
-* $\hat n$: unit normal of the surface, pointing up. Used only for the planar slides 1–3.
-
-**Why $\vec T = \frac{d\vec r}{ds}$ is the unit tangent.** $d\vec r$ is a small displacement along the track, and $ds$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so $|d\vec r| = ds$. Dividing gives $\left|\frac{d\vec r}{ds}\right| = 1$. The displacement $d\vec r$ lies along the track, and the track direction at a point is the tangent, so $\frac{d\vec r}{ds}$ points along the tangent.
+**Why $\vec T = \frac{d\vec r}{ds}$ has length 1.** $d\vec r$ is a small step along the track, and $ds$ is the arc length of the same piece. For a small piece the arc length equals the straight-line length, so $\lvert d\vec r\rvert = ds$. Dividing gives $\left\lvert\frac{d\vec r}{ds}\right\rvert = 1$. The step lies along the track, and the track direction at a point is the tangent, so $\frac{d\vec r}{ds}$ points along the tangent.
 
 **Forces and rider**
 
