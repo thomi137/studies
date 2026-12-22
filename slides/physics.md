@@ -12,7 +12,7 @@ Vectors are written with an arrow ($\vec{\ }$). Scalars and unit vectors have no
 
 * $s$: arc length, the distance travelled along the track [m].
 * $v = \dot s = \dfrac{ds}{dt}$: speed along the track [m/s].
-* $\ddot s = \dfrac{dv}{dt}$: tangential acceleration [m/s²].
+* $\ddot s = \dfrac{dv}{dt}$: tangential acceleration [$\mathrm{m/s^2}$].
 
 **Geometry of the track**
 
@@ -21,7 +21,7 @@ Vectors are written with an arrow ($\vec{\ }$). Scalars and unit vectors have no
 
   *Why $d\vec r/ds$ is the unit tangent:* $d\vec r$ is a small displacement along the track, and $ds$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so $|d\vec r| = ds$. Dividing gives $|d\vec r/ds| = 1$. The displacement $d\vec r$ lies along the track, and the track direction at a point is the tangent, so $d\vec r/ds$ points along the tangent.
 * $\vec\kappa = \dfrac{d\vec T}{ds}$: curvature vector. It points towards the centre of the bend. Its length $\kappa = 1/\rho$ is the curvature, where $\rho$ is the radius of curvature of the track at that point.
-* $\hat n$: unit normal of the surface, pointing up. Used only for the planar slides 1–3.
+* $\hat n$: unit normal of the surface, pointing up. Used only for the planar slides 1 to 3.
 
 **Forces and rider**
 
