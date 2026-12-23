@@ -44,7 +44,7 @@ $$
 If ${\Delta s}$ is arbitrarily small, we have:
 
 $$
-\lim_{\Delta s \to 0} \frac{(\vec s + \Delta \vec s) - \vec s}{\Delta s} = ds
+\lim_{\Delta s \to 0} \frac{(\vec s + \Delta \vec s) - \vec s}{\Delta s} = \frac{d \vec s}{ds} = \hat T
 $$
 
 if we now let 
