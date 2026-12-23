@@ -18,10 +18,9 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 | ${\vec\kappa=\frac{d\vec T}{ds}}$ | curvature vector: points towards the centre of the bend | 1/m |
 | ${\kappa=\lvert\vec\kappa\rvert=\frac{1}{\rho}}$ | curvature; ${\rho}$ is the radius of curvature | 1/m |
 | ${\hat n}$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
-
-* ${s}$: arc length, the distance travelled along the track [m].
-* ${v = \dot s = \dfrac{ds}{dt}}$: speed along the track [m/s].
-* ${\ddot s = \dfrac{dv}{dt}}$: tangential acceleration [${\mathrm{m/s^2}}$].
+| ${s}$ | arc length, the distance travelled along the track | m/s |
+| ${v = \dot s = \dfrac{ds}{dt}}$ | speed along the track | m/s |
+| ${\ddot s = \dfrac{dv}{dt}}$ | tangential acceleration | [${\mathrm{m/s^2}}$] |
 
 **Geometry of the track**
 
