@@ -19,8 +19,6 @@ Vectors are marked with an arrow, for example $\vec r$. Scalars and unit vectors
 | $\kappa = \lvert\vec\kappa\rvert = \frac{1}{\rho}$ | curvature; $\rho$ is the radius of curvature of the track | 1/m |
 | $\hat n$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 
-Vectors are marked with an arrow; scalars and unit vectors are not.
-
 **Why $\vec T = \frac{d\vec r}{ds}$ has length 1.** $d\vec r$ is a small step along the track, and $ds$ is the arc length of the same piece. For a small piece the arc length equals the straight-line length, so $\lvert d\vec r\rvert = ds$. Dividing gives $\left\lvert\frac{d\vec r}{ds}\right\rvert = 1$. The step lies along the track, and the track direction at a point is the tangent, so $\frac{d\vec r}{ds}$ points along the tangent.
 
 **Forces and rider**
