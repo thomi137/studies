@@ -27,6 +27,7 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 ### Track geometry
 
 | Symbol | Meaning |
+|---|---|
 | ${\vec r(s)}$ | position on the track at arc length ${s}$ |
 | ${\vec T = \dfrac{d\vec r}{ds}}$ | unit tangent. It points along the track and has length 1 |
 
