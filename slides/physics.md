@@ -20,7 +20,7 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 | ${\hat n}$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 | ${s}$ | arc length, the distance travelled along the track | m/s |
 | ${v = \dot s = \dfrac{ds}{dt}}$ | speed along the track | m/s |
-| ${\ddot s = \dfrac{dv}{dt}}$ | tangential acceleration | [${\mathrm{m/s^2}}$] |
+| ${\ddot s = \dfrac{dv}{dt}}$ | tangential acceleration | ${\mathrm{m/s^2}}$ |
 
 **Geometry of the track**
 
