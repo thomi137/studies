@@ -14,17 +14,17 @@ Vectors are marked with an arrow, for example $\vec r$. Scalars and unit vectors
 | $v = \dot s = \frac{ds}{dt}$ | speed along the track (a scalar) | m/s |
 | $\ddot s = \frac{dv}{dt}$ | tangential acceleration | m/s² |
 | $\vec r(s)$ | position on the track at arc length $s$ | m |
-| $\vec T = \frac{d\vec r}{ds}$ | unit tangent: points along the track, length 1 | 1 |
-| $\vec\kappa = \frac{d\vec T}{ds}$ | curvature vector: points towards the centre of the bend | 1/m |
-| $\kappa = \lvert\vec\kappa\rvert = \frac{1}{\rho}$ | curvature; $\rho$ is the radius of curvature of the track | 1/m |
+| $\vec T=\frac{d\vec r}{ds}$ | unit tangent: points along the track, length 1 | 1 |
+| $\vec\kappa=\frac{d\vec T}{ds}$ | curvature vector: points towards the centre of the bend | 1/m |
+| $\kappa=\lvert\vec\kappa\rvert=\frac{1}{\rho}$ | curvature; $\rho$ is the radius of curvature | 1/m |
 | $\hat n$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 
-**Why $\vec T = \frac{d\vec r}{ds}$ has length 1.** $d\vec r$ is a small step along the track, and $ds$ is the arc length of the same piece. For a small piece the arc length equals the straight-line length, so $\lvert d\vec r\rvert = ds$. Dividing gives $\left\lvert\frac{d\vec r}{ds}\right\rvert = 1$. The step lies along the track, and the track direction at a point is the tangent, so $\frac{d\vec r}{ds}$ points along the tangent.
+**Why $\vec T=\frac{d\vec r}{ds}$ has length 1.** $d\vec r$ is a small step along the track, and $ds$ is the arc length of the same piece. For a small piece the arc length equals the straight-line length, so $\lvert d\vec r\rvert=ds$. Dividing gives $\left\lvert\frac{d\vec r}{ds}\right\rvert=1$. The step lies along the track, and the track direction at a point is the tangent, so $\frac{d\vec r}{ds}$ points along the tangent.
 
 **Forces and rider**
 
 * $m$: mass of the rider [kg].
-* $\vec g = (0,\,0,\,-G)$: gravitational acceleration, with $G = 9.81\ \mathrm{m/s^2}$.
+* $\vec g = (0,0,-G)$: gravitational acceleration, with $G = 9.81\ \mathrm{m/s^2}$.
 * $\vec N$: normal force. This is the part of the track's contact force that is perpendicular to the track. It presses the rider onto the track. $|\vec N|$ is its magnitude.
 * $\mu$: sliding friction coefficient (dimensionless).
 * $k_L$, $k_R$: drag per unit mass from air resistance and from rollers [1/m]. They are defined in the Forces section.
