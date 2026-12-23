@@ -33,7 +33,15 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 |${\vec\kappa = \dfrac{d\vec T}{ds}}$ | curvature vector. It points towards the centre of the bend. Its length ${\kappa = 1/\rho}$ is the curvature, where ${\rho}$ is the radius of curvature of the track at that point |
 | ${\hat n}$ | unit normal of the surface, pointing up. Used only for the planar slides 1 to 3 |
 
-Why ${d\vec r/ds}$ is the unit tangent ${d\vec r}$ is a small displacement along the track, and ${ds}$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so ${|d\vec r| = ds}$. Dividing gives ${|d\vec r/ds| = 1}$. The displacement ${d\vec r}$ lies along the track, and the track direction at a point is the tangent, so ${d\vec r/ds}$ points along the tangent.
+**Why ${d\vec r/ds}$ is the unit tangent**
+
+Observe that a secant vector from ${\vec s}$ to ${\vec s + \vec \delta s}$ is
+
+$$
+
+$$
+
+ ${d\vec r}$ is a small displacement along the track, and ${ds}$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so ${|d\vec r| = ds}$. Dividing gives ${|d\vec r/ds| = 1}$. The displacement ${d\vec r}$ lies along the track, and the track direction at a point is the tangent, so ${d\vec r/ds}$ points along the tangent.
 
 
 
