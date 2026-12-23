@@ -8,6 +8,8 @@
 
 Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vectors have no arrow. Quantities are in SI units.
 
+### Physical quantities
+
 | Symbol | Meaning | Unit |
 |---|---|---|
 | ${s}$ | arc length: distance travelled along the track | m |
@@ -20,12 +22,13 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 | ${\hat n}$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 | ${s}$ | arc length, the distance travelled along the track | m/s |
 | ${v = \dot s = \dfrac{ds}{dt}}$ | speed along the track | m/s |
-| ${\ddot s = \dfrac{dv}{dt}}$ | tangential acceleration | ${\mathrm{m/s^2}}$ |
+| ${\ddot s = \dfrac{dv}{dt}}$ | tangential acceleration | m/s² |
 
-**Geometry of the track**
+### Track geometry
 
-* ${\vec r(s)}$: position on the track at arc length ${s}$.
-* ${\vec T = \dfrac{d\vec r}{ds}}$: unit tangent. It points along the track and has length 1.
+| Symbol | Meaning |
+| ${\vec r(s)}$ | position on the track at arc length ${s}$ |
+| ${\vec T = \dfrac{d\vec r}{ds}}$ | unit tangent. It points along the track and has length 1 |
 
   *Why ${d\vec r/ds}$ is the unit tangent:* ${d\vec r}$ is a small displacement along the track, and ${ds}$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so ${|d\vec r| = ds}$. Dividing gives ${|d\vec r/ds| = 1}$. The displacement ${d\vec r}$ lies along the track, and the track direction at a point is the tangent, so ${d\vec r/ds}$ points along the tangent.
 * ${\vec\kappa = \dfrac{d\vec T}{ds}}$: curvature vector. It points towards the centre of the bend. Its length ${\kappa = 1/\rho}$ is the curvature, where ${\rho}$ is the radius of curvature of the track at that point.
