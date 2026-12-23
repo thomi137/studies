@@ -35,7 +35,7 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 
 **Why ${d\vec r/ds}$ is the unit tangent**
 
-Observe that a secant vector from ${\vec s}$ to ${\vec s + \vec \delta s}$ is
+Observe that a secant vector from ${\vec s}$ to ${\vec s + \Delta \vec s}$ is
 
 $$
 
