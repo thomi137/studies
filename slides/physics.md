@@ -44,7 +44,7 @@ $$
 If ${\Delta s}$ is arbitrarily small, we have:
 
 $$
-\lim{\Delta s to 0} \frac{(\vec s + \Delta \vec s) - \vec s}{\Delta s} \coloneq ds
+\lim_{\Delta s to 0} \frac{(\vec s + \Delta \vec s) - \vec s}{\Delta s} = ds
 $$
 
 if we now let 
