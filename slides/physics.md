@@ -6,9 +6,18 @@
 
 ## Notation
 
-Vectors are written with an arrow ($\vec{\ }$). Scalars and unit vectors have no arrow. Quantities are in SI units.
+Vectors are marked with an arrow, for example $\vec r$. Scalars and unit vectors have no arrow. Quantities are in SI units.
 
-**Motion along the track**
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $s$ | arc length: distance travelled along the track | m |
+| $v = \dot s = \frac{ds}{dt}$ | speed along the track (a scalar) | m/s |
+| $\ddot s = \frac{dv}{dt}$ | tangential acceleration | m/s² |
+| ${\vec r(s)}$ | position on the track at arc length $s$ | m |
+| $\vec T=\frac{d\vec r}{ds}$ | unit tangent: points along the track, length 1 | 1 |
+| $\vec\kappa=\frac{d\vec T}{ds}$ | curvature vector: points towards the centre of the bend | 1/m |
+| $\kappa=\lvert\vec\kappa\rvert=\frac{1}{\rho}$ | curvature; $\rho$ is the radius of curvature | 1/m |
+| $\hat n$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 
 * $s$: arc length, the distance travelled along the track [m].
 * $v = \dot s = \dfrac{ds}{dt}$: speed along the track [m/s].
@@ -23,10 +32,11 @@ Vectors are written with an arrow ($\vec{\ }$). Scalars and unit vectors have no
 * $\vec\kappa = \dfrac{d\vec T}{ds}$: curvature vector. It points towards the centre of the bend. Its length $\kappa = 1/\rho$ is the curvature, where $\rho$ is the radius of curvature of the track at that point.
 * $\hat n$: unit normal of the surface, pointing up. Used only for the planar slides 1 to 3.
 
+
 **Forces and rider**
 
 * $m$: mass of the rider [kg].
-* $\vec g = (0,\,0,\,-G)$: gravitational acceleration, with $G = 9.81\ \mathrm{m/s^2}$.
+* $\vec g = (0,0,-G)$: gravitational acceleration, with $G = 9.81\ \mathrm{m/s^2}$.
 * $\vec N$: normal force. This is the part of the track's contact force that is perpendicular to the track. It presses the rider onto the track. $|\vec N|$ is its magnitude.
 * $\mu$: sliding friction coefficient (dimensionless).
 * $k_L$, $k_R$: drag per unit mass from air resistance and from rollers [1/m]. They are defined in the Forces section.
@@ -44,7 +54,7 @@ Vectors are written with an arrow ($\vec{\ }$). Scalars and unit vectors have no
 
 ## 1. Kinematics: how the acceleration splits
 
-The rider's position on the track is $\vec r(s(t))$, with $s(t)$ the arc length at time $t$. The velocity vector is the time derivative of position. By the chain rule, $d\vec r/dt = (d\vec r/ds)(ds/dt)$, so
+The rider's position on the track is $\vec r(s(t))$, with $s(t)$ the arc length at time $t$. The velocity vector is the time derivative of position. By the chain rule, $\frac{d\vec r}{dt} = \frac{d\vec r}{ds}\,\frac{ds}{dt}$, so
 
 $$
 \frac{d\vec r}{dt} = \dot s\,\vec T .
@@ -52,7 +62,7 @@ $$
 
 Here $v = \dot s$ is the scalar speed along the track (a number, not a vector), so the velocity vector is $\dot s\,\vec T$.
 
-Differentiating once more with the chain rule, $\dfrac{d\vec T}{dt} = \dfrac{d\vec T}{ds}\,\dot s = \vec\kappa\,\dot s$, gives
+Differentiating once more with the chain rule, $\frac{d\vec T}{dt} = \frac{d\vec T}{ds}\,\dot s = \vec\kappa\,\dot s$, gives
 
 $$
 \vec a = \ddot s\,\vec T + \dot s^{\,2}\,\vec\kappa .
@@ -68,8 +78,8 @@ Four forces act on the rider. Each one is needed for a specific reason.
 * **Normal force**, $\vec N$. The track can push the rider, but it cannot pull. This force is whatever is needed to keep the rider on the track. Its value is not given in advance. It follows from the perpendicular part of Newton's law (section 4).
 * **Friction**, $-\operatorname{sgn}(v)\,\mu\,|\vec N|\,\vec T$. The Coulomb model says that sliding friction is proportional to the pressing force and opposes the motion. Here $\operatorname{sgn}(v)$ is $+1$ for $v>0$ and $-1$ for $v<0$.
 * **Drag**, $-m\,(k_L + k_R)\,v^2\,\vec T$. Air resistance and roller losses grow with the square of the speed and oppose the motion. Dividing by $m$ gives the per-mass coefficients:
-  * $k_L = \dfrac{\rho\, c_w\, A}{2\,m}$ for air resistance, the usual quadratic drag $\tfrac12\rho c_w A v^2$ per unit mass.
-  * $k_R = \dfrac{m_r}{m\,d}$ for rollers, derived in section 5.
+  * $k_L = \frac{\rho\, c_w\, A}{2\,m}$ for air resistance, the usual quadratic drag $\tfrac12\rho c_w A v^2$ per unit mass.
+  * $k_R = \frac{m_r}{m\,d}$ for rollers, derived in section 5.
 
 ## 3. Newton's second law
 
