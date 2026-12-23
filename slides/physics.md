@@ -38,7 +38,7 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 Observe that a secant vector from ${\vec s}$ to ${(\vec s + \Delta \vec s)}$ is
 
 $$
-{\vec s + \Delta \vec s) - \vec s
+(\vec s + \Delta \vec s) - \vec s
 $$
 
  ${d\vec r}$ is a small displacement along the track, and ${ds}$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so ${|d\vec r| = ds}$. Dividing gives ${|d\vec r/ds| = 1}$. The displacement ${d\vec r}$ lies along the track, and the track direction at a point is the tangent, so ${d\vec r/ds}$ points along the tangent.
