@@ -13,7 +13,7 @@ Vectors are marked with an arrow, for example $\vec r$. Scalars and unit vectors
 | $s$ | arc length: distance travelled along the track | m |
 | $v = \dot s = \frac{ds}{dt}$ | speed along the track (a scalar) | m/s |
 | $\ddot s = \frac{dv}{dt}$ | tangential acceleration | m/s² |
-| $\vec r(s)$ | position on the track at arc length $s$ | m |
+| ${\vec r(s)}$ | position on the track at arc length $s$ | m |
 | $\vec T=\frac{d\vec r}{ds}$ | unit tangent: points along the track, length 1 | 1 |
 | $\vec\kappa=\frac{d\vec T}{ds}$ | curvature vector: points towards the centre of the bend | 1/m |
 | $\kappa=\lvert\vec\kappa\rvert=\frac{1}{\rho}$ | curvature; $\rho$ is the radius of curvature | 1/m |
