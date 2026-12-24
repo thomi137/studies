@@ -8,9 +8,11 @@ import argparse
 import math
 from dataclasses import dataclass
 
-import numpy as np
 import matplotlib
 import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
+import numpy as npx
 
 G = 9.81          # gravitational acceleration [m/s²]
 H = 6.0           # starting height [m]
@@ -297,11 +299,9 @@ def position(res, t):
 
 
 def animiere(bahnen, res_i, res_r, datei, zeitlupe=1.0, fps=25, anzeigen=False):
-    import matplotlib
     if not anzeigen:
         matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.animation import FuncAnimation, PillowWriter
+    
 
     breiten = [max(b.r[:, 0].max(), rr["p"][:, 0].max(), ri["p"][:, 0].max()) - b.r[:, 0].min() + 0.9
                for b, ri, rr in zip(bahnen, res_i, res_r)]
