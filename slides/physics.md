@@ -6,7 +6,7 @@
 
 ## Notation
 
-Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vectors have no arrow. Quantities are in SI units.
+All vectors carry an arrow, including unit vectors: for example ${\vec r}$ and ${\vec T}$. Scalars have no arrow. Quantities are in SI units.
 
 ### Physical quantities
 
@@ -15,43 +15,34 @@ Vectors are marked with an arrow, for example ${\vec r}$. Scalars and unit vecto
 | ${s}$ | arc length: distance travelled along the track | m |
 | ${v = \dot s = \frac{ds}{dt}}$ | speed along the track (a scalar) | m/s |
 | ${\ddot s = \frac{dv}{dt}}$ | tangential acceleration | m/s² |
+
+### Track geometry
+
+| Symbol | Meaning | Unit |
+|---|---|---|
 | ${\vec r(s)}$ | position on the track at arc length ${s}$ | m |
 | ${\vec T=\frac{d\vec r}{ds}}$ | unit tangent: points along the track, length 1 | 1 |
 | ${\vec\kappa=\frac{d\vec T}{ds}}$ | curvature vector: points towards the centre of the bend | 1/m |
 | ${\kappa=\lvert\vec\kappa\rvert=\frac{1}{\rho}}$ | curvature; ${\rho}$ is the radius of curvature | 1/m |
-| ${\hat n}$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
-| ${s}$ | arc length, the distance travelled along the track | m/s |
-| ${v = \dot s = \dfrac{ds}{dt}}$ | speed along the track | m/s |
-| ${\ddot s = \dfrac{dv}{dt}}$ | tangential acceleration | m/s² |
-
-### Track geometry
-
-| Symbol | Meaning |
-|---|---|
-| ${\vec r(s)}$ | position on the track at arc length ${s}$ |
-| ${\vec T = \dfrac{d\vec r}{ds}}$ | unit tangent. It points along the track and has length 1 |
-|${\vec\kappa = \dfrac{d\vec T}{ds}}$ | curvature vector. It points towards the centre of the bend. Its length ${\kappa = 1/\rho}$ is the curvature, where ${\rho}$ is the radius of curvature of the track at that point |
-| ${\hat n}$ | unit normal of the surface, pointing up. Used only for the planar slides 1 to 3 |
+| ${\vec n}$ | unit normal of the surface, pointing up (planar slides 1–3 only) | 1 |
 
 **Why ${d\vec r/ds}$ is the unit tangent**
 
-Observe that a secant  from ${s}$ to ${(s + \Delta s)}$ is
+The secant from the point at ${s}$ to the point at ${s + \Delta s}$ is
 
 $$
-(\vec s + \Delta \vec s) - \vec s
+\Delta\vec r = \vec r(s+\Delta s) - \vec r(s) .
 $$
 
-If ${\Delta s}$ is arbitrarily small, we have:
+Dividing by ${\Delta s}$ and letting ${\Delta s \to 0}$:
 
 $$
-\lim_{\Delta s \to 0} \frac{(\vec s + \Delta \vec s) - \vec s}{\Delta s} = \frac{d \vec s}{ds} = \hat T
+\vec T = \lim_{\Delta s \to 0} \frac{\vec r(s+\Delta s) - \vec r(s)}{\Delta s} = \frac{d\vec r}{ds} .
 $$
 
-if we now let 
+*Direction:* as ${\Delta s \to 0}$ the secant turns into the tangent, so ${\vec T}$ points along the track.
 
- ${d\vec r}$ is a small displacement along the track, and ${ds}$ is the arc length of that same piece. For a small piece the arc length equals the straight-line length, so ${|d\vec r| = ds}$. Dividing gives ${|d\vec r/ds| = 1}$. The displacement ${d\vec r}$ lies along the track, and the track direction at a point is the tangent, so ${d\vec r/ds}$ points along the tangent.
-
-
+*Length:* ${|\Delta\vec r|}$ is the chord length and ${\Delta s}$ is the arc length of the same piece. For a small piece the chord and the arc become equal, so ${|\Delta\vec r|/\Delta s \to 1}$, and therefore ${|\vec T| = 1}$.
 
 **Forces and rider**
 
@@ -145,7 +136,7 @@ Taking the magnitude gives the friction input, ${|\vec N|/m = |v^2\vec\kappa - \
 
 ## 5. The individual slides
 
-**Slide 1 (straight ramp) and slide 3 (dip and hump).** These are planar curves, so they can lift off. If ${\vec N\cdot\hat n < 0}$, the track would have to pull the rider down, which it cannot do. The rider then leaves the track and moves ballistically under gravity and air drag. The rider lands when the flight path meets the track. On landing, the velocity is projected onto the new tangent ${\vec T}$. The component perpendicular to the track is lost, which is a fully inelastic landing.
+**Slide 1 (straight ramp) and slide 3 (dip and hump).** These are planar curves, so they can lift off. If ${\vec N\cdot\vec n < 0}$, the track would have to pull the rider down, which it cannot do. The rider then leaves the track and moves ballistically under gravity and air drag. The rider lands when the flight path meets the track. On landing, the velocity is projected onto the new tangent ${\vec T}$. The component perpendicular to the track is lost, which is a fully inelastic landing.
 
 **Slide 2 (roller cycloid).** The track is a cycloid, the curve traced by a point on a circle rolling along a line. The brachistochrone is the curve that takes the least time between two points under gravity, and it is a cycloid. A cycloid through the start ${(0, H)}$ and the end ${(L_{12}, 0)}$ has the parametric form
 
